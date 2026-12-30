@@ -7,6 +7,7 @@ Published with GitHub Pages from the `main` branch (root).
 
 ```
 index.html                                  hub: latest essay + The Shelf links
+catalog.html                                master catalog: every finished public work
 posts/<slug>.html                           one essay per file
 posts/_template.html                        copy this for a new essay
 assets/style.css                            the whole stylesheet
@@ -31,6 +32,23 @@ git add -A
 git commit -m "post: <slug>"
 git push origin main
 ```
+
+## The catalog — add a row when a new work is published
+
+`catalog.html` is the master ledger of every finished, public work (essays, films, games, sound packs, designs).
+It is plain HTML tables — no build step, no scripts, no external fonts.
+
+When a new work goes public:
+
+1. Add one `<tr>` to the matching category table in `catalog.html` with its number, title, type,
+   status badge (`badge--live`, `badge--accepted`, `badge--review`, `badge--scheduled`, `badge--soon`),
+   release date and link (or `—` when there is no public link).
+2. Update that category's count in the heading and in the `Jump to` list, and the `Public works` /
+   `In the works` numbers in the summary strip.
+3. Update the `Last updated` date in the hero and the summary strip, plus `<lastmod>` for
+   `/catalog.html` in `sitemap.xml`.
+4. Public works only: never list drafts, private or unlisted uploads, rejected submissions, or
+   anything with a real name, email, phone number, address or internal file path.
 
 ## Rules
 
